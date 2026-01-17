@@ -1,0 +1,36 @@
+input.text, select.text {
+  width: 100%;
+  margin-top: 7px;
+  padding: 16px 24px;
+  background-color: #F4F4F4;
+  border: none;
+  border-radius: 10px;
+}
+
+.field {
+  margin-top: 33px;
+}
+
+label {
+  font-size: 18px;
+}
+
+.links {
+  font-size: 18px;
+  margin-top: 33px;
+  padding: 5px 20px;
+  background-color: #e3e8b5;
+  display: inline-block;
+  border-radius: 10px;
+}
+
+textarea {
+  width: 100%;
+  margin: 8px 0px;
+  padding: 8px 8px;
+  min-height: 203px;
+  resize: vertical;
+  background-color: #F4F4F4;
+  border-radius: 10px;
+  border: none;
+}

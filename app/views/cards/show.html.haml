@@ -1,0 +1,33 @@
+.container
+  .show_title
+    %h2.show_name
+      = link_to @card.name, board_cards_path(@card.board)
+    - if user_signed_in? && current_user.has_written?(@card.board)
+      .board_detail_actions
+        .dropdown
+          = image_tag 'actions.svg', class: 'dropbtn action_icon'
+          .dropdown-content.mini
+            = link_to 'Edit', edit_board_card_path(@card.board, @card)
+            = link_to 'Delete', board_card_path(@card.board, @card), data: { turbo_method: 'delete', turbo_confirm: '本当に削除してもよろしいですか？' }
+  - if @card.eyecatch.attached?
+    .card_image
+      = image_tag @card.eyecatch
+  .show_description
+    = @card.description
+  .show_deadline
+    = l @card.deadline, format: :short
+  .comment_content
+    %h2 Comment
+    .comment_box
+    - @comments.each do |comment|
+      .comment_container
+        .comment_avatar
+          - if comment.user&.avatar&.attached?
+            = image_tag comment.user.avatar, class: 'comment_avatar dropbtn'
+          - else
+            -#= image_tag 'User.png', class: 'comment_avatar dropbtn'
+
+        .card_comment
+          = comment.content
+  .show_comment_new
+    = link_to '+ Add new comment', new_board_card_comment_path(@card.board, @card), class: 'card_new_link'

@@ -1,0 +1,36 @@
+.container
+  %h2 Brackets
+  .cards
+    - @cards.each do |card|
+      = link_to board_card_path(card.board, card) do
+        .card
+          - if card.eyecatch.attached?
+            .card_image
+              = image_tag card.eyecatch
+          .card_content
+            .card_title
+            .card_task_name
+              = card.name
+            .card_task_description
+              = card.description
+            .card_deadline
+              = l card.deadline, format: :short
+            .card_footer
+              .card_messenger
+                .card_messenger
+                  .user_avatar_wrapper
+                    - displayed_user_ids = []
+                    - @comments.each do |comment|
+                      - user = comment.user
+                      - next if user.nil? || displayed_user_ids.include?(user.id)
+                      - displayed_user_ids << user.id
+                      - if user.avatar.attached?
+                        = image_tag user.avatar, class: 'user_avatar'
+                      - else
+                        -# = image_tag 'default_user_icon.png', class: 'user_avatar'
+              .card_message
+                %p.message_count= card.comments.any? ? card.comments.count : 0
+                = image_tag 'message.png', class: 'message_icon'
+  - if user_signed_in?
+    .card_content_new
+      = link_to '+ Add new card', new_board_card_path(@board), class: 'card_new_link'

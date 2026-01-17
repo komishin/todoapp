@@ -1,0 +1,29 @@
+.header {
+  padding: 17px 22px 16px 30px;
+  display: flex;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header_loginBtn {
+  font-size: 12px;
+  padding: 5px 5px;
+  border: 1px solid #000;
+  border-radius: 5px;
+  background-color: #F2F2F2;
+}
+
+.header_logos {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.header_back {
+  width: 18px;
+  height: 18px;
+  display: block;
+}

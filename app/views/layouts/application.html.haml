@@ -1,0 +1,43 @@
+!!!
+%html
+  %head
+    %meta{:content => "text/html; charset=UTF-8", "http-equiv" => "Content-Type"}/
+    %title= content_for(:title) || "Todoapp"
+    %meta{:content => "width=device-width,initial-scale=1", :name => "viewport"}/
+    %meta{:content => "yes", :name => "apple-mobile-web-app-capable"}/
+    %meta{:content => "Todoapp", :name => "application-name"}/
+    %meta{:content => "yes", :name => "mobile-web-app-capable"}/
+    = csrf_meta_tags
+    = csp_meta_tag
+    = yield :head
+    %link{:href => "/icon.png", :rel => "icon", :type => "image/png"}/
+    %link{:href => "/icon.svg", :rel => "icon", :type => "image/svg+xml"}/
+    %link{:href => "/icon.png", :rel => "apple-touch-icon"}/
+    %link{:crossorigin => "anonymous", :href => "https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css", :rel => "stylesheet"}/
+    = stylesheet_link_tag :app, "data-turbo-track": "reload"
+    = javascript_importmap_tags
+  %body
+    %header.header
+      .header_logos
+        = link_to root_path do
+          %p.header_pageTitle Boards
+          - if !current_page?(root_path)
+            = link_to 'javascript:history.back()', class: 'header_back_link' do
+              = image_tag 'angle-left-solid.svg', class: 'header_back'
+      - if user_signed_in?
+        .dropdown
+          - if current_user&.avatar&.attached?
+            = image_tag current_user.avatar, class: 'header_avatar dropbtn'
+          - else
+            -# = image_tag 'User.png', class: 'header_avatar dropbtn'
+          .dropdown-content
+            = link_to 'log out', destroy_user_session_path, data: { turbo_method: :delete }
+      - else
+        - if !user_signed_in? && !current_page?(new_user_session_path)
+          = link_to 'sign in', new_user_session_path, class: 'header_loginBtn'
+
+    - if flash.present?
+      .flash
+        - flash.each do |key, value|
+          %div{:class => key}= value
+    = yield

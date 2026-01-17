@@ -1,0 +1,31 @@
+%h2 All Boards
+.cards
+  - @boards.each do |board|
+    .card
+      .card_content
+        .card_title
+          .card_name
+            = board.name
+          - if user_signed_in? && current_user.has_written?(board)
+            .board_detail_actions
+              .dropdown
+                = image_tag 'actions.svg', class: 'dropbtn action_icon'
+                .dropdown-content.mini
+                  = link_to 'edit', edit_board_path(board)
+                  = link_to 'delete', board_path(board), data: { turbo_method: 'delete', turbo_confirm: '[translate:本当に削除してもよろしいですか？]' }
+                  = link_to 'add_task', new_board_card_path(board)
+        .card_description
+          = board.description
+        .card_under
+          = l(board.deadline, format: :short) if board.deadline.present?
+          = link_to 'all_task', board_cards_path(board), class: 'card_list_link'
+        .card_author
+          - if board.user&.avatar&.attached?
+            = image_tag board.user.avatar, class: 'header_avatar dropbtn'
+          - else
+            -# = image_tag 'User.png', class: 'header_avatar dropbtn'
+
+  - if user_signed_in?
+    .card_content_new
+      = link_to '+ Add new board', new_board_path, class: 'card_new_link'
+
